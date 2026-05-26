@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上高地旅行路书 · 2026.6.25-28</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Noto Sans SC', -apple-system, sans-serif;
+  background: #0d1b0e;
+  color: #e8e4d9;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ── Hero Cover ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0d2810 0%, #1a3a1a 30%, #2d5a27 60%, #1a3a1a 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(144, 238, 144, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 20%, rgba(200, 230, 200, 0.05) 0%, transparent 50%);
+}
+.hero-mountain {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background:
+    linear-gradient(175deg, transparent 30%, #1a3a1a 31%, #1a3a1a 33%, transparent 34%),
+    linear-gradient(185deg, transparent 45%, #2d5a27 46%, #2d5a27 48%, transparent 49%),
+    linear-gradient(172deg, transparent 55%, #1a4a1a 56%, #1a4a1a 58%, transparent 59%);
+  opacity: 0.4;
+}
+.hero-content { position: relative; z-index: 2; padding: 2rem; }
+.hero-tag {
+  display: inline-block;
+  padding: 6px 20px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 30px;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  margin-bottom: 2rem;
+  color: #b8d4b8;
+}
+.hero h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 8px;
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, #fff 0%, #c8dcc8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero .dates {
+  font-size: 1.2rem;
+  color: #90b890;
+  letter-spacing: 6px;
+  margin-bottom: 0.5rem;
+}
+.hero .subtitle {
+  font-size: 1rem;
+  color: #789878;
+  letter-spacing: 3px;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+  color: #6a8a6a;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+@keyframes bounce {
+  0%,100% { transform:translateX(-50%) translateY(0); }
+  50% { transform:translateX(-50%) translateY(10px); }
+}
+
+/* ── Container ── */
+.container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* ── Section Headers ── */
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #c8dcc8;
+  margin: 4rem 0 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(200,220,200,0.15);
+  letter-spacing: 3px;
+}
+
+/* ── Overview Cards ── */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.overview-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+.overview-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.overview-card .label { font-size: 0.8rem; color: #789878; letter-spacing: 2px; }
+.overview-card .value { font-size: 1.1rem; font-weight: 500; margin-top: 0.3rem; }
+
+/* ── Day Cards ── */
+.day-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200,220,200,0.2);
+}
+.day-header {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, rgba(45,90,39,0.3) 0%, rgba(26,58,26,0.2) 100%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.day-number {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #5a9a5a;
+  line-height: 1;
+}
+.day-meta { flex: 1; }
+.day-meta .day-label {
+  font-size: 0.8rem;
+  color: #90b890;
+  letter-spacing: 3px;
+}
+.day-meta .day-date {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+.day-meta .day-theme {
+  font-size: 0.9rem;
+  color: #789878;
+  margin-top: 0.2rem;
+}
+.day-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+.badge-arrive { background: rgba(100,180,255,0.15); color: #80b8ff; }
+.badge-transit { background: rgba(255,180,80,0.15); color: #ffb850; }
+.badge-hike { background: rgba(100,220,100,0.15); color: #80d880; }
+.badge-return { background: rgba(255,120,120,0.15); color: #ff9090; }
+
+/* ── Timeline ── */
+.day-body { padding: 2rem; }
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: rgba(200,220,200,0.15);
+}
+.timeline-item {
+  position: relative;
+  padding: 0.3rem 0 1.5rem 2rem;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.65rem;
+  top: 0.6rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5a9a5a;
+  border: 2px solid #1a3a1a;
+}
+.timeline-time {
+  font-size: 0.8rem;
+  color: #90b890;
+  letter-spacing: 2px;
+  margin-bottom: 0.2rem;
+}
+.timeline-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #e8e4d9;
+}
+.timeline-desc {
+  font-size: 0.85rem;
+  color: #889888;
+  margin-top: 0.2rem;
+  line-height: 1.6;
+}
+
+/* ── Image Placeholders ── */
+.img-block {
+  width: 100%;
+  height: 240px;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+.img-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,27,14,0.5) 0%, transparent 60%);
+}
+.img-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  z-index: 1;
+  font-size: 0.85rem;
+  color: #c8dcc8;
+  letter-spacing: 1px;
+}
+
+/* ── Food Cards ── */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+.food-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.food-img {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+}
+.food-info { padding: 1.2rem; }
+.food-info h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+  color: #e8e4d9;
+}
+.food-info .food-type {
+  font-size: 0.75rem;
+  color: #90b890;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+.food-info .food-detail {
+  font-size: 0.82rem;
+  color: #889888;
+  line-height: 1.6;
+}
+.food-info .food-price {
+  font-size: 0.85rem;
+  color: #b8a878;
+  margin-top: 0.5rem;
+}
+
+/* ── Shopping ── */
+.shop-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+.shop-icon { font-size: 2rem; flex-shrink: 0; }
+.shop-info h4 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.shop-info .shop-loc { font-size: 0.78rem; color: #90b890; }
+.shop-info .shop-desc { font-size: 0.82rem; color: #889888; margin-top: 0.3rem; }
+
+/* ── Route Diagram ── */
+.route-section {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+.route-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+}
+.route-node {
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.route-arrow { color: #5a9a5a; font-size: 1.2rem; }
+.route-time { font-size: 0.7rem; color: #789878; display: block; }
+
+/* ── Tips Box ── */
+.tips-box {
+  background: rgba(255, 200, 100, 0.06);
+  border: 1px solid rgba(255, 200, 100, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.tips-box h4 { color: #d4b860; margin-bottom: 0.8rem; }
+.tips-box ul { padding-left: 1.2rem; }
+.tips-box li { font-size: 0.85rem; color: #a89878; margin-bottom: 0.4rem; }
+
+/* ── Checklist ── */
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+.checklist li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+.checklist li::before {
+  content: '☐';
+  color: #5a9a5a;
+  font-size: 1.2rem;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: #4a6a4a;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  margin-top: 4rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .container { padding: 1rem; }
+  .day-header { padding: 1rem 1.2rem; }
+  .day-body { padding: 1.2rem; }
+  .timeline { padding-left: 1.5rem; }
+  .timeline-item { padding-left: 1.5rem; }
+  .timeline-item::before { left: -1.15rem; }
+  .food-grid { grid-template-columns: 1fr; }
+  .shop-card { flex-direction: column; }
+}
+
+/* ── Print ── */
+@media print {
+  body { background: white; color: #222; }
+  .hero { height: auto; min-height: 0; background: none; }
+  .hero-bg, .hero-mountain { display: none; }
+  .day-card { border: 1px solid #ddd; break-inside: avoid; }
+  .img-block { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-mountain"></div>
+  <div class="hero-content">
+    <div class="hero-tag">JAPAN · NAGANO</div>
+    <h1>上 高 地</h1>
+    <div class="dates">2026.06.25 — 06.28</div>
+    <div class="subtitle">名古屋进出 · 日本阿尔卑斯徒步之旅</div>
+  </div>
+  <div class="scroll-hint">▼ 向下翻阅</div>
+</section>
+
+<div class="container">
+
+<!-- ══════════ 行程概览 ══════════ -->
+<h2 class="section-title">行程概览</h2>
+
+<div class="overview-grid">
+  <div class="overview-card">
+    <div class="icon">✈️</div>
+    <div class="label">进出城市</div>
+    <div class="value">名古屋</div>
+  </div>
+  <div class="overview-card">
+    <div class="icon">📅</div>
+    <div class="label">行程天数</div>
+    <div class="value">4天3晚</div>
+  </div>
+  <div class="overview-card">
+    <div class="icon">🥾</div>
+    <div class="label">徒步距离</div>
+    <div class="value">约 10km</div>
+  </div>
+  <div class="overview-card">
+    <div class="icon">🏔️</div>
+    <div class="label">最高海拔</div>
+    <div class="value">约 1,560m</div>
+  </div>
+  <div class="overview-card">
+    <div class="icon">🌡️</div>
+    <div class="label">预计气温</div>
+    <div class="value">12°C ~ 24°C</div>
+  </div>
+  <div class="overview-card">
+    <div class="icon">💴</div>
+    <div class="label">交通预算</div>
+    <div class="value">约 ¥20,000/人</div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 1 ══════════ -->
+<h2 class="section-title">详细行程</h2>
+
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-number">01</div>
+    <div class="day-meta">
+      <div class="day-label">DAY 1</div>
+      <div class="day-date">6月25日 周四</div>
+      <div class="day-theme">抵达名古屋 · 德川园 · 棒球之夜</div>
+    </div>
+    <div class="day-badge badge-arrive">抵达日</div>
+  </div>
+
+  <div class="day-body">
+    <div class="img-block" style="background-image: url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=900&q=80');">
+      <div class="img-caption">名古屋城与城市天际线</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">12:35</div>
+        <div class="timeline-title">🛬 中部国际机场落地</div>
+        <div class="timeline-desc">入境审查 + 提取行李约 40-50 分钟。机场内可购买名铁线车票。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">13:30</div>
+        <div class="timeline-title">🚃 名铁线 → 名古屋站</div>
+        <div class="timeline-desc">名铁 μ-SKY 特急约 28 分钟（¥1,250），至名古屋站。酒店办理入住、寄存行李。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">15:00</div>
+        <div class="timeline-title">🌿 德川园</div>
+        <div class="timeline-desc">江户时代大名庭园，池泉回游式日本庭园。瀑布、茶室、锦鲤池，6月正值新绿季节。游览约 1-1.5 小时。地铁名城线至「大曾根」站步行 10 分钟。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">17:30</div>
+        <div class="timeline-title">⚾ 名古屋巨蛋 · 中日龙棒球赛</div>
+        <div class="timeline-desc">18:00 开赛。地铁名城线至「名古屋巨蛋前矢田」站。日职棒现场氛围绝佳，建议提前到场买周边。中场有气球放飞环节。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">21:00</div>
+        <div class="timeline-title">🔥 炉端烧晚餐</div>
+        <div class="timeline-desc">推荐：<strong>炉端焼き かぶと</strong>（名站附近），炭火烧烤时令鱼贝和蔬菜，氛围地道。人均 ¥4,000-6,000。或 <strong>炉端のいろり</strong>，围炉而坐，体验感满分。</div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h4>💡 Day 1 小贴士</h4>
+      <ul>
+        <li>中部机场至名古屋站：名铁 μ-SKY 最快，普通急行也可（约 40 分钟，¥980）</li>
+        <li>棒球票提前在 Lawson / 7-11 便利店的 Loppi 机上购买，或通过中日龙官网预订</li>
+        <li>炉端烧建议提前电话预约，热门店 walk-in 可能要排队</li>
+        <li>晚上可在名站周边逛 Donki 或药妆店，为徒步做补给准备</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 2 ══════════ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-number">02</div>
+    <div class="day-meta">
+      <div class="day-label">DAY 2</div>
+      <div class="day-date">6月26日 周五</div>
+      <div class="day-theme">名古屋神社 → 直达上高地</div>
+    </div>
+    <div class="day-badge badge-transit">移动日</div>
+  </div>
+
+  <div class="day-body">
+    <div class="img-block" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80');">
+      <div class="img-caption">上高地 · 河童橋与穗高连峰</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">07:00</div>
+        <div class="timeline-title">🍙 酒店早餐 + 退房</div>
+        <div class="timeline-desc">行李精简：只带徒步装备上山，大件行李可寄存在名古屋酒店或车站投币柜。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">08:00</div>
+        <div class="timeline-title">⛩️ 三轮神社</div>
+        <div class="timeline-desc">📍 名古屋市中区大须 3 丁目。地铁「上前津」站步行 3 分钟。以「縁結び」（结缘）和商业繁盛著称，社内有许多可爱的兔子雕像和绘马，氛围轻松治愈。守護符种类丰富，推荐「縁結び守」和「商売繁盛守」。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">08:30</div>
+        <div class="timeline-title">⛩️ 若宫八幡社</div>
+        <div class="timeline-desc">📍 名古屋市中区荣 3 丁目。从三轮神社步行约 8 分钟。名古屋最古老的神社之一，创建于 1610 年，是名古屋城築城时期的镇守社。主祭仁德天皇，巨大的银杏树是名古屋市指定保存树。闹中取静，清晨参拜幽静宜人。两座神社合计约 1 小时，参拜完返回名古屋站乘车。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">09:30</div>
+        <div class="timeline-title">🚄 JR特急しなの → 松本站</div>
+        <div class="timeline-desc"><strong>名古屋站出发</strong>，JR 特急「しなの」（信浓号），全程约 2 小时。建议提前购买指定席。自由席 ¥6,510，指定席约 ¥7,000。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">11:45</div>
+        <div class="timeline-title">🍱 松本站便当 + 换乘</div>
+        <div class="timeline-desc">松本站内购买「峠の釜めし」或信州荞麦便当。松本站东口出，步行 2 分钟至 Alpico 巴士中心。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">12:30</div>
+        <div class="timeline-title">🚌 Alpico巴士 → 上高地</div>
+        <div class="timeline-desc">松本 → 上高地巴士总站，约 1 小时 30 分（¥2,710 往返）。途中经过泽渡停车场换乘低公害巴士（已含在票价内）。沿途山谷景色渐入佳境。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">14:00</div>
+        <div class="timeline-title">🏡 上高地到着 · 入住</div>
+        <div class="timeline-desc">抵达上高地巴士总站。推荐住宿：<strong>上高地温泉ホテル</strong>（温泉+一泊二食）或 <strong>五千尺ロッジ</strong>（河童橋旁，位置绝佳）。建议提前 2-3 个月预订。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">傍晚</div>
+        <div class="timeline-title">🌅 河童橋散步 · 黄昏摄影</div>
+        <div class="timeline-desc">傍晚游客散去后的河童橋最宁静。穗高连峰倒映梓川，金色光线极适合拍照。附近有 上高地郵便局 可寄明信片。</div>
+      </div>
+    </div>
+
+    <div class="route-section">
+      <h4 style="color:#90b890; margin-bottom:1rem; letter-spacing:2px;">🚃 Day 2 移动路线</h4>
+      <div class="route-flow">
+        <div class="route-node">名古屋<span class="route-time">JR 特急しなの</span></div>
+        <div class="route-arrow">→</div>
+        <div class="route-node">松本<span class="route-time">约 2h</span></div>
+        <div class="route-arrow">→</div>
+        <div class="route-node">新岛岛<span class="route-time">松本电铁 30min</span></div>
+        <div class="route-arrow">→</div>
+        <div class="route-node">泽渡<span class="route-time">换乘低公害巴士</span></div>
+        <div class="route-arrow">→</div>
+        <div class="route-node" style="background:rgba(90,154,90,0.2); border-color:rgba(90,154,90,0.3);">🏔️ 上高地<span class="route-time">总计约 3.5h</span></div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h4>💡 Day 2 小贴士</h4>
+      <ul>
+        <li>JR 特急「しなの」每小时 1 班，建议坐左侧靠窗位，可远眺中央阿尔卑斯山脉</li>
+        <li>松本车站便当推荐「峠の釜めし」（益子烧陶罐装，吃完可留作纪念）</li>
+        <li>进入上高地需在泽渡停车场换乘低公害巴士（约 30 分钟），私家车不可进入</li>
+        <li>上高地住宿极其抢手，务必提前 2-3 个月预订！可通过 <a href="https://www.kamikochi.or.jp/" style="color:#90b890;">上高地官网</a> 查询</li>
+        <li>山上早晚温差大，傍晚约 10-15°C，备一件薄羽绒或抓绒</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 3 ══════════ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-number">03</div>
+    <div class="day-meta">
+      <div class="day-label">DAY 3</div>
+      <div class="day-date">6月27日 周六</div>
+      <div class="day-theme">上高地全日徒步 · 返回名古屋</div>
+    </div>
+    <div class="day-badge badge-hike">徒步日</div>
+  </div>
+
+  <div class="day-body">
+    <div class="img-block" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80');">
+      <div class="img-caption">大正池 · 烧岳倒影</div>
+    </div>
+
+    <h3 style="color:#c8dcc8; margin-bottom:1rem; letter-spacing:2px;">🥾 经典徒步路线：大正池 → 德泽（往返约 10km）</h3>
+
+    <div class="route-section" style="margin-bottom:1.5rem;">
+      <div class="route-flow" style="flex-direction:column; align-items:stretch; gap:0;">
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <div class="route-node" style="background:rgba(90,154,90,0.15);">🏞️ 大正池<span class="route-time">07:30 出发</span></div>
+          <div class="route-arrow">→ 1km / 25min →</div>
+          <div class="route-node">🌿 田代池·湿原</div>
+          <div class="route-arrow">→ 1.2km / 30min →</div>
+          <div class="route-node">🌉 河童橋</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+          <div class="route-arrow">→ 3km / 1h →</div>
+          <div class="route-node">⛩️ 明神池·明神橋</div>
+          <div class="route-arrow">→ 2km / 45min →</div>
+          <div class="route-node" style="background:rgba(90,154,90,0.15);">🏕️ 德泽<span class="route-time">约 11:00 到达</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">06:30</div>
+        <div class="timeline-title">🌄 清晨出发准备</div>
+        <div class="timeline-desc">酒店早餐（通常 6:30 开始）。穿好徒步鞋，带足水（1L/人），建议带登山杖。清晨的上高地气温约 12°C，薄外套必备。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">07:30</div>
+        <div class="timeline-title">🏞️ 大正池 出发</div>
+        <div class="timeline-desc">从河童橋区域乘巴士（约 10 分钟）至大正池站下车。清晨湖面平静时，烧岳倒影堪称绝景，务必拍照！</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">08:00</div>
+        <div class="timeline-title">🌿 田代池 · 田代湿原</div>
+        <div class="timeline-desc">沿梓川左岸步道北上，穿过白桦林与湿原。木栈道两旁野花盛开（6月有水芭蕉、日光黄菅），鸟鸣相伴。路面平坦，轻松徒步。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">08:30</div>
+        <div class="timeline-title">🌉 河童橋</div>
+        <div class="timeline-desc">上高地地标！吊桥横跨翡翠色梓川，背景是穗高连峰。这里是拍摄经典照片的机位，桥上可停留 15 分钟拍照。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">09:30</div>
+        <div class="timeline-title">⛩️ 明神池 · 明神橋</div>
+        <div class="timeline-desc">从河童橋沿右岸步道前行约 3km，抵达穗高神社奥宫境内的明神池。一之池、二之池清澈见底，神秘幽静。门票 ¥500，值得进入。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">11:00</div>
+        <div class="timeline-title">🏕️ 德泽</div>
+        <div class="timeline-desc">徒步终点！德泽园有山小屋餐厅，推荐来一碗热腾腾的咖喱饭或信州荞麦面（¥1,200-1,500）。在德泽营地休整、补充水分。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">12:00</div>
+        <div class="timeline-title">🔙 返程：原路返回河童橋</div>
+        <div class="timeline-desc">沿来路返回，约 2 小时到达河童橋区域。体力充沛可走左岸不同路线，换个角度看风景。到达后在河童橋周边咖啡馆休息。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">14:30</div>
+        <div class="timeline-title">🛍️ 土特产采购 + 休息</div>
+        <div class="timeline-desc">上高地游客中心有特产店：信州苹果糖、河童桥造型饼干、穗高涌水咖啡豆都是不错的伴手礼。五千尺酒店咖啡厅的苹果派值得一试。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">15:30</div>
+        <div class="timeline-title">🚌 返程：巴士 → 松本 → 名古屋</div>
+        <div class="timeline-desc">上高地巴士总站乘 Alpico 巴士至松本（约 1.5h），换 JR 特急しなの回名古屋（约 2h）。预计 19:00 前抵达名古屋。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">19:30</div>
+        <div class="timeline-title">🍖 飞弹牛烤肉 犒赏之夜</div>
+        <div class="timeline-desc">推荐 <strong>飛驒牛一头家 馬喰一代</strong>（名站步行 3 分钟）。A5级飞弹牛整头购入，各部位均可品尝。必点：厚切牛舌、上等五花、霜降里脊。人均 ¥6,000-10,000。</div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h4>💡 徒步贴士</h4>
+      <ul>
+        <li><strong>装备：</strong>徒步鞋（防滑）、登山杖、雨衣（山区天气多变）、防晒霜、帽子、1L 水/人</li>
+        <li><strong>午餐：</strong>德泽园（山小屋）、明神馆均可就餐，也可自带饭团和能量棒</li>
+        <li><strong>厕所：</strong>大正池、田代池、河童橋、明神、德泽均有公共厕所</li>
+        <li><strong>熊铃：</strong>上高地有熊出没，可在游客中心租借熊铃（¥500）</li>
+        <li><strong>路况：</strong>全程为维护良好的步道，无技术难度，适合初级徒步者</li>
+        <li><strong>天气：</strong>出发前查 <a href="https://www.kamikochi.or.jp/weather/" style="color:#90b890;">上高地天气</a>，雨天步道湿滑，放慢速度即可</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 4 ══════════ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-number">04</div>
+    <div class="day-meta">
+      <div class="day-label">DAY 4</div>
+      <div class="day-date">6月28日 周日</div>
+      <div class="day-theme">名古屋购物 · 返程上海</div>
+    </div>
+    <div class="day-badge badge-return">返程日</div>
+  </div>
+
+  <div class="day-body">
+    <div class="img-block" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=900&q=80');">
+      <div class="img-caption">名古屋站商圈</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">08:30</div>
+        <div class="timeline-title">🧳 退房 · 行李寄存</div>
+        <div class="timeline-desc">酒店退房，大件行李寄存名古屋站投币柜（¥400-700/天）。JR 站内和站外均有大量投币柜，28寸箱子也能放。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">09:00</div>
+        <div class="timeline-title">🏯 名古屋城 外观打卡（可选）</div>
+        <div class="timeline-desc">从名古屋站步行 15 分钟或地铁 1 站。天守阁正在整修中，但本丸御殿已可参观（9:00开门，¥500）。不进也可在外围拍照，城墙和护城河晨景不错。→ 若不想赶，直接去荣商圈附近喝杯咖啡等开店。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">10:00</div>
+        <div class="timeline-title">🛍️ 户外装备采购（店铺开门）</div>
+        <div class="timeline-desc"><strong>Montbell 名古屋荣店</strong>（中日大楼 B1，地铁荣站直达，10:00开门）：日系户外品牌性价比极高，推荐冲锋衣、羽绒服、速干衣、登山包。可免税（满 ¥5,500）。→ 同在荣商圈的 <strong>石井スポーツ</strong> 品牌更全（10:00开门）。控制在 1 小时内速战速决。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">11:00</div>
+        <div class="timeline-title">🎁 伴手礼采购</div>
+        <div class="timeline-desc"><strong>名古屋站 JR 高岛屋</strong> B1 食品层（10:00开门）：青柳总本家「ういろう」（米粉糕）、坂角总本铺「ゆかり」虾仙贝、えびせんべいの里。→ <strong>名古屋站 ESCA</strong> 地下街也有大量特产店。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">12:00</div>
+        <div class="timeline-title">🍱 最后的名古屋午餐</div>
+        <div class="timeline-desc">推荐：<strong>あつた蓬莱軒 松坂屋店</strong>（名古屋鳗鱼饭三吃元祖，排队约 30-60 分钟）→ ひつまぶし ¥4,200 起；或 <strong>MARUYA 本店</strong>（名站附近，鳗鱼现烤，排队相对快）。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">13:30</div>
+        <div class="timeline-title">🚃 出发去机场</div>
+        <div class="timeline-desc">名古屋站乘名铁 μ-SKY 特急至中部国际机场（约 28 分钟）。建议 14:00 前抵达机场。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">15:00</div>
+        <div class="timeline-title">✈️ 机场免税 + 登机</div>
+        <div class="timeline-desc">中部机场免税店：SK-II、资生堂等日系化妆品，Royce 生巧、东京香蕉等伴手礼最后补货。展望风吕「風の湯」可泡汤看飞机起降。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">17:00</div>
+        <div class="timeline-title">🛫 飞往上海</div>
+        <div class="timeline-desc">祝旅途愉快，下次再见！👋</div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h4>💡 Day 4 小贴士</h4>
+      <ul>
+        <li><strong>⚠️ 店铺开门时间：</strong>Montbell / 石井スポーツ 10:00、高岛屋 10:00、ESCA 地下街 10:00 起陆续开门，不要去早了</li>
+        <li>8:30 退房后可先寄存行李、逛逛名古屋城外观，不浪费时间</li>
+        <li>Montbell 购物务必带护照免税（10%），荣店支持支付宝/微信</li>
+        <li>鳗鱼饭排队建议 11:00 开门就去，或提前取号后去附近逛</li>
+        <li>中部机场 4F「風の湯」温泉 ¥1,030，可俯瞰跑道，登机前泡个汤非常惬意</li>
+        <li>至少预留 2 小时登机前到达机场，国际航班值机截止时间为起飞前 60 分钟</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 美食特辑 ══════════ -->
+<h2 class="section-title">美食特辑</h2>
+
+<div class="food-grid">
+
+  <div class="food-card">
+    <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=500&q=80');"></div>
+    <div class="food-info">
+      <h4>ひつまぶし 鳗鱼饭三吃</h4>
+      <div class="food-type">名古屋名物 · 必吃</div>
+      <div class="food-detail">
+        <strong>推荐店铺：</strong><br>
+        🥇 あつた蓬莱軒（松坂屋店/神宫店）<br>
+        🥈 MARUYA 本店（名站）<br>
+        🥉 備長（名站 ESCA）<br><br>
+        <strong>吃法：</strong>一吃原味 → 二吃加葱花芥末海苔 → 三吃茶泡饭。炭火烤制的鳗鱼外焦里嫩，酱汁渗透米饭。
+      </div>
+      <div class="food-price">¥3,500 ~ ¥6,000 / 人</div>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80');"></div>
+    <div class="food-info">
+      <h4>飛驒牛 烧肉/寿喜烧</h4>
+      <div class="food-type">A5 和牛 · 名古屋必吃</div>
+      <div class="food-detail">
+        <strong>推荐店铺：</strong><br>
+        🥇 飛驒牛一头家 馬喰一代（名站3店）<br>
+        🥈 伏見屋 飛騨牛別邸（名站）<br><br>
+        <strong>必点：</strong>厚切牛舌 · 上等五花 · 霜降里脊 · 寿喜烧套餐。午餐套餐性价比极高（¥2,500起）。
+      </div>
+      <div class="food-price">午餐 ¥2,500 ~ / 晚餐 ¥6,000-12,000</div>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1553621042-f6e147245754?w=500&q=80');"></div>
+    <div class="food-info">
+      <h4>味噌カツ 味噌猪排</h4>
+      <div class="food-type">名古屋名物</div>
+      <div class="food-detail">
+        <strong>推荐店铺：</strong><br>
+        🥇 矢场とん（名站/荣）<br>
+        🥈 みそかつ 叶（名站）<br><br>
+        名古屋特有八丁味噌酱汁浇在酥脆炸猪排上，浓郁醇厚。推荐「わらじとんかつ」超大猪排。
+      </div>
+      <div class="food-price">¥1,500 ~ ¥2,500 / 人</div>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=500&q=80');"></div>
+    <div class="food-info">
+      <h4>手羽先 炸鸡翅</h4>
+      <div class="food-type">名古屋名物 · 居酒屋必点</div>
+      <div class="food-detail">
+        <strong>推荐店铺：</strong><br>
+        🥇 世界の山ちゃん（连锁）<br>
+        🥈 風来坊（连锁）<br><br>
+        胡椒味 vs 甜酱味，两大流派各有拥趸。配冰啤酒是棒球赛后绝佳宵夜。
+      </div>
+      <div class="food-price">¥500 ~ ¥1,200 / 5本</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 购物指南 ══════════ -->
+<h2 class="section-title">购物指南</h2>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+  <div>
+    <h3 style="color:#c8dcc8; margin-bottom:1rem; letter-spacing:2px;">🏕️ 户外装备</h3>
+    <div class="shop-card">
+      <div class="shop-icon">🏔️</div>
+      <div class="shop-info">
+        <h4>Montbell 名古屋荣店</h4>
+        <div class="shop-loc">📍 荣 · 中日大楼 B1F</div>
+        <div class="shop-desc">日系户外第一品牌。冲锋衣、羽绒、速干衣、登山包全线在售。日本价格比国内便宜 30-50%，免税+银联 5% 优惠。推荐：Rain Dancer 冲锋衣、Plasma 1000 羽绒服。</div>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-icon">🏪</div>
+      <div class="shop-info">
+        <h4>石井スポーツ 名古屋店</h4>
+        <div class="shop-loc">📍 荣 · 中日大楼 5F</div>
+        <div class="shop-desc">老牌户外综合店。品牌齐全：Arc'teryx、Patagonia、The North Face、 Snow Peak 等，登山鞋选择丰富。</div>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-icon">🏕️</div>
+      <div class="shop-info">
+        <h4>Snow Peak 名古屋店</h4>
+        <div class="shop-loc">📍 名站 · JR Gate Tower 附近</div>
+        <div class="shop-desc">日本露营装备之王。钛杯、帐篷、焚火台、户外服饰一应俱全。推荐钛制食器系列和 TAKIBI 防火服。</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="color:#c8dcc8; margin-bottom:1rem; letter-spacing:2px;">🎁 伴手礼</h3>
+    <div class="shop-card">
+      <div class="shop-icon">🍡</div>
+      <div class="shop-info">
+        <h4>名古屋站 JR 高岛屋 B1</h4>
+        <div class="shop-loc">📍 名古屋站直连</div>
+        <div class="shop-desc">一站式伴手礼天堂。青柳总本家「ういろう」、坂角总本铺「ゆかり」虾仙贝、両口屋是清「二人静」最中、雀おどり總本店「なごやん」。</div>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-icon">🍘</div>
+      <div class="shop-info">
+        <h4>えびせんべいの里 名古屋店</h4>
+        <div class="shop-loc">📍 名站 · 地下街 ESCA</div>
+        <div class="shop-desc">虾仙贝专门店。各种口味可试吃再买，价格实惠（¥500起），独立包装适合办公室分发。</div>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-icon">🏪</div>
+      <div class="shop-info">
+        <h4>Don Quijote 名古屋荣店</h4>
+        <div class="shop-loc">📍 荣 · 24小时营业</div>
+        <div class="shop-desc">药妆+零食+杂货天堂。适合最后扫货：休足时间、龙角散、Royce巧克力、各种限定零食，一站式搞定。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 行前清单 ══════════ -->
+<h2 class="section-title">行前准备清单</h2>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2rem;">
+  <div>
+    <h3 style="color:#c8dcc8; margin-bottom:1rem;">🎒 装备清单</h3>
+    <ul class="checklist">
+      <li>徒步鞋（防滑底，建议中帮）</li>
+      <li>登山杖（折叠式方便携带）</li>
+      <li>雨衣/冲锋衣（山区天气多变）</li>
+      <li>薄羽绒/抓绒（早晚 10°C）</li>
+      <li>速干T恤 + 徒步裤</li>
+      <li>帽子 + 墨镜 + 防晒霜</li>
+      <li>水壶（1L 以上）</li>
+      <li>小背包（30L 左右）</li>
+      <li>充电宝 + 相机</li>
+      <li>熊铃（可现场租借）</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="color:#c8dcc8; margin-bottom:1rem;">📋 预订清单</h3>
+    <ul class="checklist">
+      <li>上高地住宿（提前 2-3 个月）</li>
+      <li>名古屋酒店（2 晚）</li>
+      <li>JR 特急车票（可当日购买）</li>
+      <li>Alpico 巴士票（当日购买）</li>
+      <li>棒球赛门票（提前 1-2 周）</li>
+      <li>馬喰一代 预约（提前 1 周）</li>
+      <li>鳗鱼饭 排队策略</li>
+      <li>兑换日元现金（上高地多用现金）</li>
+      <li>购买旅行保险</li>
+      <li>下载 Google Maps + 翻译 App</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════ 预算参考 ══════════ -->
+<h2 class="section-title">预算参考（每人）</h2>
+
+<div style="overflow-x:auto;">
+<table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+  <thead>
+    <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+      <th style="padding:0.8rem; text-align:left; color:#90b890;">项目</th>
+      <th style="padding:0.8rem; text-align:right; color:#90b890;">预算(¥)</th>
+      <th style="padding:0.8rem; text-align:left; color:#789878;">明细</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+      <td style="padding:0.8rem;">🚄 交通</td>
+      <td style="padding:0.8rem; text-align:right;">~22,000</td>
+      <td style="padding:0.8rem; color:#889888;">JR特急往返 + 巴士 + 名铁机场线</td>
+    </tr>
+    <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+      <td style="padding:0.8rem;">🏨 住宿</td>
+      <td style="padding:0.8rem; text-align:right;">~40,000</td>
+      <td style="padding:0.8rem; color:#889888;">名古屋2晚 + 上高地1晚（一泊二食）</td>
+    </tr>
+    <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+      <td style="padding:0.8rem;">🍽️ 餐饮</td>
+      <td style="padding:0.8rem; text-align:right;">~20,000</td>
+      <td style="padding:0.8rem; color:#889888;">鳗鱼饭 + 飞弹牛 + 炉端烧 + 日常餐</td>
+    </tr>
+    <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+      <td style="padding:0.8rem;">🎫 门票/活动</td>
+      <td style="padding:0.8rem; text-align:right;">~8,000</td>
+      <td style="padding:0.8rem; color:#889888;">棒球赛 + 德川园 + 明神池</td>
+    </tr>
+    <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+      <td style="padding:0.8rem; font-weight:600;">合计</td>
+      <td style="padding:0.8rem; text-align:right; font-weight:600; color:#b8d4b8;">~90,000</td>
+      <td style="padding:0.8rem; color:#889888;">约 ¥4,500 RMB（不含购物）</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ══════════ Footer ══════════ -->
+<div class="footer">
+  <p>上高地旅行路书 · 2026.6.25 — 6.28</p>
+  <p style="margin-top:0.5rem; font-size:0.7rem;">Made with ❤️ for the journey · 旅途愉快</p>
+</div>
+
+</div><!-- .container -->
+
+</body>
+</html>
